@@ -16,7 +16,6 @@ import java.util.Map;
 import java.util.HashMap;
 import java.awt.image.BufferedImage;
 
-// JavaFX
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
@@ -43,7 +42,7 @@ public class MainController {
 
         initFX();
         initEvents();
-        initKeyboard(); // 🔥 navegación con teclas
+        initKeyboard(); 
     }
 
     private void initFX() {
@@ -60,21 +59,21 @@ public class MainController {
         view.playBtn.addActionListener(e -> toggleSlideshow());
         view.videoPlay.addActionListener(e -> toggleVideo());
 
-        // barra progreso
+      
         view.progress.addChangeListener(e -> {
             if (mediaPlayer != null && view.progress.getValueIsAdjusting()) {
                 mediaPlayer.seek(Duration.seconds(view.progress.getValue()));
             }
         });
 
-        // volumen
+        
         view.volume.addChangeListener(e -> {
             if (mediaPlayer != null) {
                 mediaPlayer.setVolume(view.volume.getValue() / 100.0);
             }
         });
 
-        // Drag & Drop
+        
         new DropTarget(view, new DropTargetAdapter() {
             public void drop(DropTargetDropEvent evt) {
                 try {
@@ -96,7 +95,7 @@ public class MainController {
         });
     }
 
-    // ========================= TECLADO =========================
+    
     private void initKeyboard() {
 
         InputMap im = view.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
@@ -125,7 +124,7 @@ public class MainController {
         });
     }
 
-    // ========================= ABRIR =========================
+   
     private void open() {
 
         JFileChooser chooser = new JFileChooser();
@@ -163,7 +162,7 @@ public class MainController {
         }
     }
 
-    // ========================= MOSTRAR =========================
+
     private void show() {
 
         List<MediaFile> list = model.getMedia();
@@ -201,7 +200,7 @@ public class MainController {
         updateStrip();
     }
 
-    // ========================= VIDEO =========================
+    
     private void playVideo(String path) {
 
         Platform.runLater(() -> {
@@ -252,7 +251,7 @@ public class MainController {
         videoPlaying = !videoPlaying;
     }
 
-    // ========================= SLIDESHOW =========================
+    
     private void toggleSlideshow() {
 
         if (slideshowRunning) {
@@ -277,7 +276,7 @@ public class MainController {
         slideshowRunning = !slideshowRunning;
     }
 
-    // ========================= NAVEGACIÓN =========================
+    
     private void next() {
         if (model.getMedia().isEmpty()) return;
 
@@ -294,7 +293,7 @@ public class MainController {
         show();
     }
 
-    // ========================= THUMBNAILS =========================
+    
     private void updateStrip() {
 
         view.strip.removeAll();

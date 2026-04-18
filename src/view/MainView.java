@@ -7,7 +7,7 @@ import javafx.embed.swing.JFXPanel;
 public class MainView extends JFrame {
 
     public JButton openBtn = new JButton("Abrir");
-    public JButton deleteBtn = new JButton("Eliminar");
+    public JButton deleteBtn = new JButton("Quitar");
     public JButton playBtn = new JButton("Presentación");
     public JButton videoPlay = new JButton("⏯");
 
@@ -21,11 +21,11 @@ public class MainView extends JFrame {
     public JLabel display = new JLabel("", JLabel.CENTER);
     public JFXPanel jfxPanel = new JFXPanel();
 
-    // 🔥 IMPORTANTE
+    
     public JPanel mediaPanel = new JPanel(new CardLayout());
 
     public MainView() {
-        setTitle("Carrusel Multimedia PRO");
+        setTitle("Carrusel Multimedia");
         setSize(1000, 700);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -35,7 +35,6 @@ public class MainView extends JFrame {
 
         strip.setLayout(new FlowLayout(FlowLayout.LEFT));
 
-        // 🔥 CardLayout
         mediaPanel.add(display, "IMAGE");
         mediaPanel.add(jfxPanel, "VIDEO");
 
